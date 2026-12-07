@@ -43,6 +43,12 @@ dev = [
 pkm-myelin-gc = "pkm_myelin_gc.cli:main"
 pkm-myelin-gc-mcp = "pkm_myelin_gc.mcp_server:main"
 
+[project.urls]
+Homepage = "https://skupriienko.github.io/"
+Repository = "https://github.com/skupriienko/pkm-myelin-gc"
+Interactive_Lab = "https://skupriienko.github.io/#ai-lab"
+Issues = "https://github.com/skupriienko/pkm-myelin-gc/issues"
+
 [tool.setuptools.packages.find]
 where = ["src"]
 
