@@ -1,0 +1,17 @@
+[package]
+name = "pkm_myelin_core"
+version = "1.0.0"
+edition = "2021"
+license = "MIT"
+description = "Pure Safe Rust core for PKM mark-and-sweep GC, Ebbinghaus decay scoring, Hebbian myelin weights, and active-recall gating."
+
+[lib]
+name = "pkm_myelin_core"
+path = "src/lib.rs"
+crate-type = ["rlib"]
+
+[[bin]]
+name = "pkm-myelin-worker"
+path = "src/main.rs"
+
+[dependencies]
