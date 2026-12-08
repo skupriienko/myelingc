@@ -1,4 +1,4 @@
-"""Offline and online HMAC-SHA256 commercial license verification for pkm-myelin-gc."""
+"""Offline and online HMAC-SHA256 commercial license verification for myelingc."""
 from __future__ import annotations
 
 import hashlib
@@ -6,7 +6,7 @@ import hmac
 import os
 from typing import Any
 
-DEFAULT_HMAC_SECRET = "pkm-myelin-gc-community-demo-secret"
+DEFAULT_HMAC_SECRET = "myelingc-community-demo-secret"
 
 
 def issue_offline_token(org: str, tier: str = "pro", secret: str | None = None) -> str:

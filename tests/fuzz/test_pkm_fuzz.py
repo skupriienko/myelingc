@@ -1,16 +1,16 @@
-"""Fuzz tests for pkm-myelin-gc."""
+"""Fuzz tests for myelingc."""
 from __future__ import annotations
 
 import io
 import json
 
-from pkm_myelin_gc import (
+from myelingc import (
     check_active_recall_gate,
     mark_and_sweep_notes,
     score_ebbinghaus_decay,
     update_myelin_weights,
 )
-from pkm_myelin_gc.mcp_server import MAX_STDIN_LINE_BYTES, handle_rpc_request, run_stdio_server
+from myelingc.mcp_server import MAX_STDIN_LINE_BYTES, handle_rpc_request, run_stdio_server
 
 
 def test_fuzz_empty_and_malformed_inputs() -> None:

@@ -1,4 +1,4 @@
-"""Integration tests for pkm-myelin-gc CLI and MCP server."""
+"""Integration tests for myelingc CLI and MCP server."""
 from __future__ import annotations
 
 import json
@@ -6,8 +6,8 @@ from pathlib import Path
 
 import pytest
 
-from pkm_myelin_gc.cli import main as cli_main
-from pkm_myelin_gc.mcp_server import PROTOCOL_VERSION, TOOLS, handle_rpc_request
+from myelingc.cli import main as cli_main
+from myelingc.mcp_server import PROTOCOL_VERSION, TOOLS, handle_rpc_request
 
 
 def test_cli_all_subcommands(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:

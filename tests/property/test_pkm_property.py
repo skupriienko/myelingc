@@ -1,10 +1,10 @@
-"""Hypothesis property tests for pkm-myelin-gc."""
+"""Hypothesis property tests for myelingc."""
 from __future__ import annotations
 
 from hypothesis import given
 from hypothesis import strategies as st
 
-from pkm_myelin_gc import (
+from myelingc import (
     check_active_recall_gate,
     mark_and_sweep_notes,
     score_ebbinghaus_decay,

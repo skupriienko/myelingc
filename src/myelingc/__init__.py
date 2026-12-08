@@ -1,4 +1,4 @@
-"""pkm-myelin-gc: Zero-dependency PKM mark-and-sweep GC, Ebbinghaus decay, and myelin weight engine."""
+"""myelingc: Zero-dependency PKM mark-and-sweep GC, Ebbinghaus decay, and myelin weight engine."""
 from __future__ import annotations
 
 from .engine import (
@@ -12,7 +12,7 @@ from .engine import (
 from .license_guard import issue_offline_token, verify_license_token
 from .rust_core import benchmark_backends, using_rust_backend
 
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 
 __all__ = [
     "__version__",

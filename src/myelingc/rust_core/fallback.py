@@ -1,4 +1,4 @@
-"""Pure-Python fallback parity engine for pkm-myelin-gc."""
+"""Pure-Python fallback parity engine for myelingc."""
 from __future__ import annotations
 
 import math

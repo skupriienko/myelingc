@@ -1,4 +1,4 @@
-"""Command-line interface for pkm-myelin-gc (9 subcommands)."""
+"""Command-line interface for myelingc (9 subcommands)."""
 from __future__ import annotations
 
 import argparse
@@ -32,7 +32,7 @@ def _emit(data: Any, *, as_json: bool = True) -> None:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        prog="pkm-myelin-gc",
+        prog="myelingc",
         description="PKM mark-and-sweep garbage collector, Ebbinghaus decay scorer, and myelin link engine.",
     )
     sub = parser.add_subparsers(dest="command", required=True)

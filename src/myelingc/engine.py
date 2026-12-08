@@ -1,4 +1,4 @@
-"""Public high-level API for pkm-myelin-gc."""
+"""Public high-level API for myelingc."""
 from __future__ import annotations
 
 import time

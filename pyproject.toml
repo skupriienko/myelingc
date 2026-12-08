@@ -3,9 +3,9 @@ requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "pkm-myelin-gc"
-version = "1.0.0"
-description = "Zero-dependency Personal Knowledge Management (PKM) mark-and-sweep garbage collector, Ebbinghaus forgetting-curve decay scorer, Hebbian myelin weight updater, and Echo-Chamber Inverse active-recall gate with Pure Safe Rust core, CLI, and MCP server."
+name = "myelingc"
+version = "1.0.1"
+description = "Stop letting Markdown vaults rot into unlinked orphan notes — run reachability mark-and-sweep GC, Ebbinghaus decay scoring, Hebbian link reinforcement, and active-recall gating."
 readme = "README.md"
 authors = [
     { name = "Serhii Kupriienko", email = "61395455+skupriienko@users.noreply.github.com" }
@@ -40,20 +40,22 @@ dev = [
 ]
 
 [project.scripts]
-pkm-myelin-gc = "pkm_myelin_gc.cli:main"
-pkm-myelin-gc-mcp = "pkm_myelin_gc.mcp_server:main"
+myelingc = "myelingc.cli:main"
+myelingc-mcp = "myelingc.mcp_server:main"
+pkm-myelin-gc = "myelingc.cli:main"
+pkm-myelin-gc-mcp = "myelingc.mcp_server:main"
 
 [project.urls]
 Homepage = "https://skupriienko.github.io/"
-Repository = "https://github.com/skupriienko/pkm-myelin-gc"
+Repository = "https://github.com/skupriienko/myelingc"
 Interactive_Lab = "https://skupriienko.github.io/#ai-lab"
-Issues = "https://github.com/skupriienko/pkm-myelin-gc/issues"
+Issues = "https://github.com/skupriienko/myelingc/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-pkm_myelin_gc = ["py.typed"]
+myelingc = ["py.typed"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

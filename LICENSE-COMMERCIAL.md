@@ -1,6 +1,6 @@
 # Commercial License & Community Grant (`LICENSE-COMMERCIAL.md`)
 
-**Copyright (c) 2026 Serhii Kupriienko (`pkm-myelin-gc`). All rights reserved.**
+**Copyright (c) 2026 Serhii Kupriienko (`myelingc`). All rights reserved.**
 
 This repository operates under an **Open-Core Dual-Contour Model** combining an open-source core (**`MIT`**, [`LICENSE`](LICENSE)) with a commercial **Common Paper Software License Agreement (Version 1.0)** Cover Page (`$39.00/mo` Pro tier).
 
@@ -9,7 +9,7 @@ This repository operates under an **Open-Core Dual-Contour Model** combining an 
 ## 1. Permanently Open-Source Core (`MIT`)
 
 The following core components remain permanently free and open-source under the **MIT License** ([`LICENSE`](LICENSE)):
-- Local CLI commands (`pkm-myelin-gc mark-sweep`, `ebbinghaus`, `myelin`, `recall-gate`, `scan-vault`, `gc-report`, `verify-license`, `benchmark`)
+- Local CLI commands (`myelingc mark-sweep`, `ebbinghaus`, `myelin`, `recall-gate`, `scan-vault`, `gc-report`, `verify-license`, `benchmark`)
 - Pure Safe Rust core (`rust/src/lib.rs`, `pkm-myelin-worker`) and Python fallback parity engines
 
 ---

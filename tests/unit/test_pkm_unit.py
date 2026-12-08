@@ -1,11 +1,11 @@
-"""Unit and Rust/Python parity tests for pkm-myelin-gc."""
+"""Unit and Rust/Python parity tests for myelingc."""
 from __future__ import annotations
 
 from pathlib import Path
 
 import pytest
 
-from pkm_myelin_gc import (
+from myelingc import (
     check_active_recall_gate,
     issue_offline_token,
     mark_and_sweep_notes,
