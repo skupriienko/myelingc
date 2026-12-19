@@ -1,4 +1,5 @@
 """Public high-level API for myelingc."""
+
 from __future__ import annotations
 
 import time
@@ -70,7 +71,9 @@ def check_active_recall_gate(
     )
 
 
-def scan_vault(vault_path: Path, *, roots: Sequence[str] | None = None, backend: str = "auto") -> dict[str, Any]:
+def scan_vault(
+    vault_path: Path, *, roots: Sequence[str] | None = None, backend: str = "auto"
+) -> dict[str, Any]:
     """Scan a local directory of Markdown notes and compute reachability GC + Ebbinghaus decay."""
     if not vault_path.exists():
         raise FileNotFoundError(f"Vault path does not exist: {vault_path}")
@@ -82,12 +85,14 @@ def scan_vault(vault_path: Path, *, roots: Sequence[str] | None = None, backend:
         nid = md_file.stem
         is_root = "#goal" in text.lower() or "#root" in text.lower()
         notes.append({"id": nid, "content": text, "is_root": is_root})
-        decay_records.append({
-            "id": nid,
-            "mtime_ts": md_file.stat().st_mtime,
-            "review_count": 0,
-            "link_degree": text.count("[["),
-        })
+        decay_records.append(
+            {
+                "id": nid,
+                "mtime_ts": md_file.stat().st_mtime,
+                "review_count": 0,
+                "link_degree": text.count("[["),
+            }
+        )
     gc = mark_and_sweep_notes(notes, roots=roots, backend=backend)
     decay = score_ebbinghaus_decay(decay_records, now_ts=now_ts, backend=backend)
     return {
@@ -101,7 +106,9 @@ def scan_vault(vault_path: Path, *, roots: Sequence[str] | None = None, backend:
 def gc_report(bundle: Mapping[str, Any], *, backend: str = "auto") -> dict[str, Any]:
     """Run combined mark-and-sweep, Ebbinghaus decay, and active-recall gate report."""
     gc = mark_and_sweep_notes(bundle.get("notes", []), roots=bundle.get("roots"), backend=backend)
-    decay = score_ebbinghaus_decay(bundle.get("records", []), now_ts=bundle.get("now_ts"), backend=backend)
+    decay = score_ebbinghaus_decay(
+        bundle.get("records", []), now_ts=bundle.get("now_ts"), backend=backend
+    )
     gate = check_active_recall_gate(
         bundle.get("prior_prompts", []),
         new_note_count=int(bundle.get("new_note_count", 1)),

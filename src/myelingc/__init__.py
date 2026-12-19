@@ -1,4 +1,5 @@
 """myelingc: Zero-dependency PKM mark-and-sweep GC, Ebbinghaus decay, and myelin weight engine."""
+
 from __future__ import annotations
 
 from .engine import (

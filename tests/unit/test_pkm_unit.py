@@ -1,4 +1,5 @@
 """Unit and Rust/Python parity tests for myelingc."""
+
 from __future__ import annotations
 
 from pathlib import Path
@@ -46,14 +47,14 @@ def test_rust_python_parity_all_engines() -> None:
 
     edges = [{"src": "a", "dst": "b", "weight": 0.5}, {"src": "c", "dst": "d", "weight": 0.16}]
     traversals = [["a", "b"]]
-    assert _strip_backend(update_myelin_weights(edges, traversals, backend="rust")) == _strip_backend(
-        update_myelin_weights(edges, traversals, backend="python")
-    )
+    assert _strip_backend(
+        update_myelin_weights(edges, traversals, backend="rust")
+    ) == _strip_backend(update_myelin_weights(edges, traversals, backend="python"))
 
     prompts = [{"passed": True}, {"expected": "TCP", "answer": "tcp"}, {"passed": False}]
-    assert _strip_backend(check_active_recall_gate(prompts, new_note_count=4, backend="rust")) == _strip_backend(
-        check_active_recall_gate(prompts, new_note_count=4, backend="python")
-    )
+    assert _strip_backend(
+        check_active_recall_gate(prompts, new_note_count=4, backend="rust")
+    ) == _strip_backend(check_active_recall_gate(prompts, new_note_count=4, backend="python"))
 
 
 def test_scan_vault(tmp_path: Path) -> None:

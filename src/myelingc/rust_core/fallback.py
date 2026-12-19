@@ -1,4 +1,5 @@
 """Pure-Python fallback parity engine for myelingc."""
+
 from __future__ import annotations
 
 import math
@@ -181,13 +182,15 @@ def score_ebbinghaus_decay(
             at_risk_count += 1
         sum_retention += retention
 
-        scores.append({
-            "id": nid,
-            "elapsed_days": round(elapsed_days, 4),
-            "stability_days": round(stability, 4),
-            "retention": round(retention, 4),
-            "needs_review": needs_review,
-        })
+        scores.append(
+            {
+                "id": nid,
+                "elapsed_days": round(elapsed_days, 4),
+                "stability_days": round(stability, 4),
+                "retention": round(retention, 4),
+                "needs_review": needs_review,
+            }
+        )
 
     count = len(scores)
     mean_retention = (sum_retention / count) if count > 0 else 1.0

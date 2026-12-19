@@ -1,4 +1,5 @@
 """Runnable quickstart for myelingc: mark-and-sweep GC, Ebbinghaus decay, and myelin weights."""
+
 from __future__ import annotations
 
 import json

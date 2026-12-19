@@ -1,4 +1,5 @@
 """Command-line interface for myelingc (9 subcommands)."""
+
 from __future__ import annotations
 
 import argparse
@@ -45,7 +46,9 @@ def main(argv: list[str] | None = None) -> int:
     p_eb.add_argument("input_json", type=Path)
     p_eb.add_argument("--json", action="store_true")
 
-    p_my = sub.add_parser("myelin", help="Update Hebbian myelin link weights and prune unused links")
+    p_my = sub.add_parser(
+        "myelin", help="Update Hebbian myelin link weights and prune unused links"
+    )
     p_my.add_argument("input_json", type=Path)
     p_my.add_argument("--json", action="store_true")
 
@@ -53,15 +56,21 @@ def main(argv: list[str] | None = None) -> int:
     p_rg.add_argument("input_json", type=Path)
     p_rg.add_argument("--json", action="store_true")
 
-    p_sv = sub.add_parser("scan-vault", help="Scan a local Markdown vault for reachability and decay")
+    p_sv = sub.add_parser(
+        "scan-vault", help="Scan a local Markdown vault for reachability and decay"
+    )
     p_sv.add_argument("path", type=Path, default=Path("."), nargs="?")
     p_sv.add_argument("--json", action="store_true")
 
-    p_rep = sub.add_parser("gc-report", help="Run combined mark-sweep, Ebbinghaus, and recall-gate report")
+    p_rep = sub.add_parser(
+        "gc-report", help="Run combined mark-sweep, Ebbinghaus, and recall-gate report"
+    )
     p_rep.add_argument("input_json", type=Path)
     p_rep.add_argument("--json", action="store_true")
 
-    p_lic = sub.add_parser("verify-license", help="Verify Community Seed or Commercial license token")
+    p_lic = sub.add_parser(
+        "verify-license", help="Verify Community Seed or Commercial license token"
+    )
     p_lic.add_argument("--token", default=None)
     p_lic.add_argument("--json", action="store_true")
 
@@ -74,7 +83,9 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if args.command == "mark-sweep":
         payload = _read_json_input(args.input_json)
-        _emit(mark_and_sweep_notes(payload.get("notes", []), roots=payload.get("roots")), as_json=True)
+        _emit(
+            mark_and_sweep_notes(payload.get("notes", []), roots=payload.get("roots")), as_json=True
+        )
         return 0
     if args.command == "ebbinghaus":
         payload = _read_json_input(args.input_json)

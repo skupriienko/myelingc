@@ -1,4 +1,5 @@
 """Hypothesis property tests for myelingc."""
+
 from __future__ import annotations
 
 from hypothesis import given
@@ -36,7 +37,9 @@ def test_ebbinghaus_retention_bounds(elapsed: float, reviews: int, degree: int) 
 
 @given(st.floats(min_value=0.0, max_value=1.0, allow_nan=False, allow_infinity=False))
 def test_myelin_weight_bounds(w: float) -> None:
-    res = update_myelin_weights([{"src": "a", "dst": "b", "weight": w}], [["a", "b"]], backend="python")
+    res = update_myelin_weights(
+        [{"src": "a", "dst": "b", "weight": w}], [["a", "b"]], backend="python"
+    )
     assert res["active_count"] + res["pruned_count"] == 1
     assert 0.0 <= res["mean_weight"] <= 1.0
 

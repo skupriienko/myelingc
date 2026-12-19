@@ -40,7 +40,11 @@ from myelingc import (
 )
 
 gc = mark_and_sweep_notes(
-    notes=[{"id": "index", "links": ["note-a"]}, {"id": "note-a", "links": []}, {"id": "orphan", "links": []}],
+    notes=[
+        {"id": "index", "links": ["note-a"]},
+        {"id": "note-a", "links": []},
+        {"id": "orphan", "links": []},
+    ],
     roots=["index"],
 )
 print(gc)

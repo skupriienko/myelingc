@@ -1,4 +1,5 @@
 """Deterministic mutation tests for myelingc."""
+
 from __future__ import annotations
 
 from myelingc import (
@@ -25,7 +26,9 @@ def test_mutation_review_count_increases_retention() -> None:
 def test_mutation_traversal_prevents_pruning() -> None:
     edge = [{"src": "a", "dst": "b", "weight": 0.16}]
     untraversed = update_myelin_weights(edge, [], decay_rate=0.2, prune_threshold=0.15)
-    traversed = update_myelin_weights(edge, [["a", "b"]], reinforce_delta=0.25, prune_threshold=0.15)
+    traversed = update_myelin_weights(
+        edge, [["a", "b"]], reinforce_delta=0.25, prune_threshold=0.15
+    )
     assert untraversed["pruned_count"] == 1
     assert traversed["active_count"] == 1
 
