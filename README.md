@@ -4,8 +4,7 @@
 
 > Stop letting Markdown vaults rot into unlinked orphan notes — run reachability mark-and-sweep GC, Ebbinghaus decay scoring, Hebbian link reinforcement, and active-recall gating.
 
-## Why It Exists
-
+## The Problem
 Markdown knowledge vaults silently accumulate dead-end orphan notes, stale links, and passive highlights that you never revisit or recall. `myelingc` treats your vault like a managed heap: running reachability mark-and-sweep from root goal notes, scoring Ebbinghaus retention, strengthening co-accessed Hebbian myelin links, and enforcing active-recall gates before ingesting new notes.
 
 ## Installation
@@ -20,7 +19,11 @@ Optional Pure Safe Rust worker build:
 cargo build --release --manifest-path rust/Cargo.toml
 ```
 
-## CLI Quickstart
+## Quickstart
+
+Overview of this section for `myelingc`.
+
+### CLI
 
 ```bash
 myelingc scan-vault ./vault --json
@@ -77,6 +80,14 @@ See [`examples/quickstart.py`](examples/quickstart.py) for a runnable end-to-end
 | `mcp_server.py` | Stdio JSON-RPC 2.0 MCP server (`2026-07-28`) |
 | `license_guard.py` | Offline and online HMAC-SHA256 commercial license verification |
 | `rust/` | Pure Safe Rust (`#![forbid(unsafe_code)]`) core worker with deterministic Python parity |
+
+## Competitive Comparison Matrix
+
+| Dimension | Generic Note Apps | Vector Memory Suites | `myelingc` |
+| :--- | :--- | :--- | :--- |
+| Link-Topology Mark-and-Sweep GC | No | No | Yes (`pkm_mark_and_sweep`) |
+| Ebbinghaus + Active-Recall Gate | No | No | Yes |
+| Safe Rust Zero-Dep Worker | No | No | Yes (`pkm-myelin-worker`) |
 
 ## When NOT to Use
 
