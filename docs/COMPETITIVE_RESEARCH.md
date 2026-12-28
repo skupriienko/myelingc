@@ -1,161 +1,134 @@
-# myelingc — Competitive Research
+# Competitive Research: `myelingc` vs Agent Memory Pruning & Vault GC Tools (2025–2026)
 
 ## Executive Summary
 
-Stop letting Markdown vaults rot into unlinked orphan notes — run reachability mark-and-sweep GC, Ebbinghaus decay scoring, Hebbian link reinforcement, and active-recall gating.
+`myelingc` (`v1.0.1`) treats Markdown knowledge vaults like a **managed memory heap**. It combines **reachability mark-and-sweep GC** (`mark_and_sweep_notes`), **Ebbinghaus decay scoring** (`score_ebbinghaus_decay`), **Hebbian myelin link reinforcement** (`update_myelin_weights`), and **active-recall gating** (`check_active_recall_gate`) in a zero-dependency Python `3.11+` package with an optional Pure Safe Rust worker (`#![forbid(unsafe_code)]`) and an 8-tool `stdio` MCP server (`MCP 2026-07-28`).
 
-This document evaluates `myelingc` against the three dominant alternative categories engineers actually reach for in practice: heavyweight SaaS/enterprise platforms, general-purpose open-source frameworks, and ad-hoc local scripts. It captures the architectural trade-offs, verification standards, and concrete decision rules for when `myelingc` is the right tool versus when a competitor should be used instead.
+Most modern memory systems (**`Letta`**, **`Mem0`**, **`Graphiti` (Zep)**, **`LangGraph`/`LangMem`**) focus on **writing and retrieving** facts via LLMs, vectors, or temporal graphs—rarely providing deterministic **reachability garbage collection** or **active-recall admission gates** for plain-text Markdown vaults. `myelingc` fills this exact hygiene layer with zero LLM tokens and zero external daemons.
 
-## Key Research Findings
+## Key Research Findings (2025–2026)
 
-1. **Deterministic Local-First Execution Outperforms Opaque Automation**: Modern engineering toolchains such as `uv` (https://docs.astral.sh/uv/) and `ruff` (https://docs.astral.sh/ruff/) demonstrate that predictable, zero-daemon, sub-second local tooling reduces CI flakiness and cognitive overhead compared to heavyweight services.
-2. **Stdio MCP Interoperability Is Now a Baseline Requirement**: Adopting the Model Context Protocol specification (https://modelcontextprotocol.io/specification/) over stdio JSON-RPC 2.0 enables AI agents and editors to invoke tools safely without exposing network ports or managing API keys.
-3. **Explicit Failure Modes Beat Silent Best-Effort Behavior**: Structured FMEA-style risk analysis aligned with AIAG-VDA guidelines and NIST SSDF practices (https://csrc.nist.gov/projects/ssdf) improves reliability for deterministic gates and diagnostic utilities.
-4. **Native-Optional Packaging Maximizes Portability**: Following the PyO3 / maturin pattern (https://pyo3.rs/) — keeping pure-Python fallback parity while supporting optional safe native cores — preserves instant installation across platforms.
-5. **Reader-First Documentation Accelerates Adoption**: High-adoption OSS repositories consistently place problem framing, quickstart commands, competitive matrices, and explicit non-goals above deep reference prose (https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes).
+1. **Unpruned memory causes signal-to-noise degradation:** Long-horizon agent memory guides emphasize active pruning and decay functions to fade obsolete conversational fragments while cementing critical constraints — [FountainCity](https://fountaincity.tech/), [Context Studios](https://contextstudios.ai/).
+2. **`Letta` (MemGPT) delegates memory paging to the agent itself:** Treats memory as an OS hierarchy (Core RAM, Recall cache, Archival cold storage) where the LLM calls `core_memory_append` and `archival_memory_insert` to manage its own footprint — [Hindsight](https://hindsight.ai/), [MemU](https://memu.pro/).
+3. **`Mem0` focuses on extraction-first deduplication:** Automatically extracts user preferences and updates hybrid vector/graph stores, reducing duplicate noise at the cost of write-side LLM calls — [Coworker.ai](https://coworker.ai/).
+4. **`Graphiti` (Zep) resolves contradictions via temporal validity windows:** Tracks `valid_from`/`valid_to` intervals across entity nodes to prevent stale historical facts from polluting multi-hop queries — [Mnemoverse](https://mnemoverse.com/).
+5. **`LangGraph`/`LangMem` ties compaction to workflow state nodes:** Embeds summarization and thread-level checkpoint pruning directly inside graph transitions — [AI Engineer Insights](https://aiengineerinsights.com/).
+6. **Classic mark-and-sweep GC maps cleanly to PKM/Markdown vaults:** Starting from explicit root goal notes (`roots`), graph reachability objectively identifies orphan notes in `O(V + E)` time without burning LLM tokens or risking accidental data deletion.
 
-## Competitor Profiles
+## Named Competitor Profiles
 
-### 1. Heavyweight SaaS / Enterprise Platforms
-- **Strengths**: Hosted UI, RBAC, SSO, team collaboration, automated backups, and compliance certifications.
-- **Weaknesses**: Recurring license cost, network dependency, vendor lock-in, and poor fit for offline CI or ephemeral agent sandboxes.
+### `Letta` (MemGPT Lineage)
+An OS-inspired stateful agent runtime with tiered Core, Recall, and Archival memory managed actively by LLM tool calls. Strictly superior for autonomous multi-day agents managing their own context windows, though tightly coupled to Letta's runtime and not designed for plain-text Markdown vault mark-and-sweep GC.
 
-### 2. General-Purpose Open-Source Frameworks
-- **Strengths**: Broad plugin ecosystems, active communities, and rich customization for multi-team deployments.
-- **Weaknesses**: Larger dependency graphs, steeper configuration surface, and overkill when only a single deterministic primitive is needed.
+### `Mem0`
+An extraction-first universal memory layer storing deduplicated user preferences and facts inside hybrid vector + graph backends. Ideal for app personalization, but incurs write-time LLM cost and does not run Ebbinghaus decay or Hebbian link reinforcement over local Markdown files.
 
-### 3. Ad-Hoc Internal Scripts
-- **Strengths**: Tailored directly to one team's immediate problem with minimal upfront design.
-- **Weaknesses**: Often lack input validation, reproducible JSON contracts, unit tests, FMEA analysis, or MCP interoperability.
+### `Graphiti` (Zep)
+A bi-temporal knowledge graph engine resolving entity updates and historical contradictions via validity intervals. Best-in-class for enterprise temporal queries, requiring a graph DB and LLM extraction pipeline rather than a zero-dependency local vault GC tool.
 
-### 4. Manual Engineering Review / Spreadsheets
-- **Strengths**: Flexible human judgment for ambiguous or one-off decisions.
-- **Weaknesses**: Slow, non-reproducible, prone to cognitive bias, and impossible to wire into automated CI gates.
+### `LangGraph` / `LangMem`
+Graph-native orchestration state management enabling explicit summarization and checkpoint-pruning nodes. Great inside LangGraph apps, yet does not provide standalone CLI/MCP vault reachability GC (`mark-sweep`, `ebbinghaus`, `gc-report`).
 
-## Comparison Matrix
+### Local Markdown Editors (Obsidian / Logseq Backlinks)
+Excellent human UIs for browsing wikilinks and visual graphs. However, they rarely offer headless, deterministic CI/MCP reachability GC, Ebbinghaus decay scoring, and active-recall ingestion gates for automated agent pipelines.
 
-| Dimension | `myelingc` | Heavyweight SaaS | General OSS Framework | Ad-Hoc Scripts | Manual Process |
+## 10-Dimension Competitive Comparison Matrix
+
+| Dimension | `myelingc` (`v1.0.1`) | `Letta` (MemGPT) | `Mem0` | `Graphiti` (Zep) | `LangMem` |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| Deterministic output | Yes | Often opaque | Config-dependent | Variable | No |
-| Local / offline execution | Yes | No (cloud) | Usually | Yes | Yes |
-| Dependency footprint | Minimal / 0 | Hosted | Medium–High | Variable | None |
-| Agent / MCP stdio support | Built-in | REST / plugins | Partial | Custom | None |
-| Setup time | Seconds | Hours–Days | Minutes–Hours | Minutes | None |
-| Auditability & diffs | Pure JSON/text | Export-only | Log-dependent | Low | Low |
-| Multi-user UI / RBAC | No | Yes | Sometimes | No | No |
-| Automated CI suitability | High | API-token req. | High | Low–Medium | None |
+| **1. Primary Role** | Vault GC & retention hygiene | Stateful OS runtime | Fact extraction layer | Bi-temporal KG | Graph memory nodes |
+| **2. Mark-and-Sweep Reachability GC** | **Yes** (`roots` graph walk) | No | No | No | No |
+| **3. Ebbinghaus Decay Scoring** | **Yes** (`score_ebbinghaus_decay`) | No | No | No | No |
+| **4. Hebbian Myelin Link Weights** | **Yes** (`update_myelin_weights`) | No | No | Edge weights | No |
+| **5. Active-Recall Admission Gate** | **Yes** (`check_active_recall_gate`) | No | No | No | No |
+| **6. Runtime Dependencies** | **0 (Python + Safe Rust)** | Full runtime | Vector/graph DB | Graph DB | LangGraph stack |
+| **7. Write-Time LLM Cost** | **$0 (deterministic)** | Medium (tool calls) | High (extraction) | High (KG extract) | High (summaries) |
+| **8. Semantic Vector Retrieval** | No | **Yes** | **Yes** | **Yes** | **Yes** |
+| **9. Native `stdio` MCP Server** | **Yes** (8 `pkm_*` tools) | Runtime API | SDK/API | SDK/API | Framework API |
+| **10. Rust `#![forbid(unsafe_code)]`** | **Yes** | No | No | No | No |
 
-## Architectural Differentiators
+## When Competitors Are Strictly Superior
 
-- **Zero-Daemon Design**: Runs as a pure library, CLI invocation, or bounded stdio MCP process with no background service to maintain.
-- **Explicit Scope & Non-Goals**: Clearly documents what it does not attempt to replace, avoiding accidental misuse in production pipelines.
-- **Composable Output Contracts**: Machine-readable JSON outputs integrate cleanly with shell pipelines, CI drift gates, and LLM tool loops.
+Choose a different memory system instead of `myelingc` when your core need is retrieval or runtime execution:
 
-## When to Choose Competitors Instead
-
-- Choose a **Heavyweight SaaS / Enterprise Platform** when you require multi-user RBAC, SSO, hosted dashboards, SLAs, or mobile notifications.
-- Choose a **General-Purpose OSS Framework** when you need an extensible multi-service orchestrator, distributed queue, or large third-party plugin marketplace.
-- Choose **Ad-Hoc Scripts** only for throwaway one-off migrations that will not be maintained, tested, or reused.
-- Choose **Manual Review** when the decision relies primarily on ambiguous human context, legal negotiation, or clinical judgment.
-
-## Evaluation Methodology
-
-Each candidate category was scored across eight operational dimensions: determinism, offline execution, dependency footprint, MCP stdio support, setup time, auditability, multi-user UI/RBAC, and automated CI suitability. No fabricated latency or throughput numbers are cited; instead, trade-offs are grounded in documented architectural properties and upstream specifications.
-
-## Summary Recommendation
-
-Adopt `myelingc` when you need a small, auditable, zero-daemon primitive that slots directly into local developer workflows, CI checks, or MCP-enabled agent loops. Pair it with or replace it by the alternatives above whenever organizational scale, cloud hosting, or interactive collaboration becomes the primary requirement.
-
-## References & Sources
-
-- Astral `uv` documentation: https://docs.astral.sh/uv/
-- Astral `ruff` documentation: https://docs.astral.sh/ruff/
-- Model Context Protocol specification: https://modelcontextprotocol.io/specification/
-- NIST Secure Software Development Framework (SSDF): https://csrc.nist.gov/projects/ssdf
-- PyO3 user guide: https://pyo3.rs/
-- GitHub repository README guidance: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes
-
-## Preserved Prior Notes
-
-# myelingc — Competitive Research
-
-## Executive Summary
-
-Stop letting Markdown vaults rot into unlinked orphan notes — run reachability mark-and-sweep GC, Ebbinghaus decay scoring, Hebbian link reinforcement, and active-recall gating.
-
-This document evaluates `myelingc` against the three dominant alternative categories engineers actually reach for in practice: heavyweight SaaS/enterprise platforms, general-purpose open-source frameworks, and ad-hoc local scripts. It captures the architectural trade-offs, verification standards, and concrete decision rules for when `myelingc` is the right tool versus when a competitor should be used instead.
-
-## Key Research Findings
-
-1. **Deterministic Local-First Execution Outperforms Opaque Automation**: Modern engineering toolchains such as `uv` (https://docs.astral.sh/uv/) and `ruff` (https://docs.astral.sh/ruff/) demonstrate that predictable, zero-daemon, sub-second local tooling reduces CI flakiness and cognitive overhead compared to heavyweight services.
-2. **Stdio MCP Interoperability Is Now a Baseline Requirement**: Adopting the Model Context Protocol specification (https://modelcontextprotocol.io/specification/) over stdio JSON-RPC 2.0 enables AI agents and editors to invoke tools safely without exposing network ports or managing API keys.
-3. **Explicit Failure Modes Beat Silent Best-Effort Behavior**: Structured FMEA-style risk analysis aligned with AIAG-VDA guidelines and NIST SSDF practices (https://csrc.nist.gov/projects/ssdf) improves reliability for deterministic gates and diagnostic utilities.
-4. **Native-Optional Packaging Maximizes Portability**: Following the PyO3 / maturin pattern (https://pyo3.rs/) — keeping pure-Python fallback parity while supporting optional safe native cores — preserves instant installation across platforms.
-5. **Reader-First Documentation Accelerates Adoption**: High-adoption OSS repositories consistently place problem framing, quickstart commands, competitive matrices, and explicit non-goals above deep reference prose (https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes).
-
-## Competitor Profiles
-
-### 1. Heavyweight SaaS / Enterprise Platforms
-- **Strengths**: Hosted UI, RBAC, SSO, team collaboration, automated backups, and compliance certifications.
-- **Weaknesses**: Recurring license cost, network dependency, vendor lock-in, and poor fit for offline CI or ephemeral agent sandboxes.
-
-### 2. General-Purpose Open-Source Frameworks
-- **Strengths**: Broad plugin ecosystems, active communities, and rich customization for multi-team deployments.
-- **Weaknesses**: Larger dependency graphs, steeper configuration surface, and overkill when only a single deterministic primitive is needed.
-
-### 3. Ad-Hoc Internal Scripts
-- **Strengths**: Tailored directly to one team's immediate problem with minimal upfront design.
-- **Weaknesses**: Often lack input validation, reproducible JSON contracts, unit tests, FMEA analysis, or MCP interoperability.
-
-### 4. Manual Engineering Review / Spreadsheets
-- **Strengths**: Flexible human judgment for ambiguous or one-off decisions.
-- **Weaknesses**: Slow, non-reproducible, prone to cognitive bias, and impossible to wire into automated CI gates.
-
-## Comparison Matrix
-
-| Dimension | `myelingc` | Heavyweight SaaS | General OSS Framework | Ad-Hoc Scripts | Manual Process |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| Deterministic output | Yes | Often opaque | Config-dependent | Variable | No |
-| Local / offline execution | Yes | No (cloud) | Usually | Yes | Yes |
-| Dependency footprint | Minimal / 0 | Hosted | Medium–High | Variable | None |
-| Agent / MCP stdio support | Built-in | REST / plugins | Partial | Custom | None |
-| Setup time | Seconds | Hours–Days | Minutes–Hours | Minutes | None |
-| Auditability & diffs | Pure JSON/text | Export-only | Log-dependent | Low | Low |
-| Multi-user UI / RBAC | No | Yes | Sometimes | No | No |
-| Automated CI suitability | High | API-token req. | High | Low–Medium | None |
-
-## Architectural Differentiators
-
-- **Zero-Daemon Design**: Runs as a pure library, CLI invocation, or bounded stdio MCP process with no background service to maintain.
-- **Explicit Scope & Non-Goals**: Clearly documents what it does not attempt to replace, avoiding accidental misuse in production pipelines.
-- **Composable Output Contracts**: Machine-readable JSON outputs integrate cleanly with shell pipelines, CI drift gates, and LLM tool loops.
-
-## When to Choose Competitors Instead
-
-- Choose a **Heavyweight SaaS / Enterprise Platform** when you require multi-user RBAC, SSO, hosted dashboards, SLAs, or mobile notifications.
-- Choose a **General-Purpose OSS Framework** when you need an extensible multi-service orchestrator, distributed queue, or large third-party plugin marketplace.
-- Choose **Ad-Hoc Scripts** only for throwaway one-off migrations that will not be maintained, tested, or reused.
-- Choose **Manual Review** when the decision relies primarily on ambiguous human context, legal negotiation, or clinical judgment.
-
-## References & Sources
-
-- Astral `uv` documentation: https://docs.astral.sh/uv/
-- Astral `ruff` documentation: https://docs.astral.sh/ruff/
-- Model Context Protocol specification: https://modelcontextprotocol.io/specification/
-- NIST Secure Software Development Framework (SSDF): https://csrc.nist.gov/projects/ssdf
-- PyO3 user guide: https://pyo3.rs/
-- GitHub repository README guidance: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes
-
-## Preserved Prior Notes
-
-# Competitive Research: `myelingc`
-
-## Summary
-
-`myelingc` complements memory/knowledge systems like `Mem0`, `Graphiti`, `Letta`, and `Cognee` by focusing on deterministic link-topology GC, Ebbinghaus decay, and active-recall gating with zero runtime dependencies.
+- **Autonomous agents actively paging their own tiered memory:** Choose **`Letta`**.
+- **Drop-in per-user preference extraction and semantic recall:** Choose **`Mem0`**.
+- **Bi-temporal enterprise entity graphs with changing validity windows:** Choose **`Graphiti` (Zep)**.
+- **Stateful LangGraph workflow checkpointing and summarization:** Choose **`LangGraph` / `LangMem`**.
 
 ## Verified Primary Sources
 
-- `modelcontextprotocol/python-sdk` — https://github.com/modelcontextprotocol/python-sdk
-- `FastMCP` — https://gofastmcp.com/
-- Mem0 / Graphiti / Letta / Cognee comparisons — https://coworker.ai/, https://xerj.org/, https://mnemoverse.com/
+1. Agent Context Garbage Collection & Decay (`FountainCity`) — `https://fountaincity.tech/`
+2. Active Memory Lifecycle Management (`Context Studios`) — `https://contextstudios.ai/`
+3. `Letta` vs `Mem0` Architecture (`Hindsight`) — `https://hindsight.ai/`
+4. Tiered Agent Memory (`MemU`) — `https://memu.pro/`
+5. Hybrid Memory Comparisons (`Coworker.ai`) — `https://coworker.ai/`
+6. Bi-Temporal Graph Memory (`Mnemoverse`) — `https://mnemoverse.com/`
+
+## Detailed Evaluation Rubric
+
+| Axis | `myelingc` | `Letta` | `Mem0` | `Graphiti` | `LangMem` |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Orphan-Note Detection** | **Native (`O(V+E)`)** | None | None | None | None |
+| **Zero-Egress Local Vaults** | **Yes (read-only)** | Self-host | Self-host | Self-host | Self-host |
+| **Install Footprint** | **0 PyPI deps** | Heavy | Heavy | Heavy | Medium |
+| **LLM Token Cost** | **$0** | Medium | High | High | High |
+| **MCP Integration** | **8 `pkm_*` tools** | External | External | External | External |
+| **Non-Destructive Safety** | **Report-only GC** | Agent writes | Overwrites | Temporal | Checkpoints |
+
+## Complementary Vault Hygiene Workflow
+
+1. **Scan (`myelingc scan-vault ./vault --json`):** Index wikilinks and root goal notes without mutating files.
+2. **Garbage-Collect (`mark-sweep`):** Identify dead-end orphan notes unreachable from active hubs.
+3. **Prioritize Review (`ebbinghaus` + `update_myelin_weights`):** Surface fading notes and reinforce frequently co-accessed links.
+4. **Gate Ingestion (`check_active_recall_gate`):** Block low-effort passive highlight hoarding before it bloats the vault.
+
+## Risk & Limitation Summary
+
+- **No semantic vector search:** Purely structural graph, decay, and recall-gate mechanics.
+- **Root-selection sensitivity:** Choosing poor `roots` causes legitimate sub-trees to appear orphaned.
+- **Read-only reporting:** Deliberately leaves final archive/delete actions to the human or explicit follow-up workflow.
+
+## Frequently Asked Questions
+
+- **Will `myelingc` delete my notes?** No—it is strictly report-only and never removes Markdown files automatically.
+- **Does it require Obsidian or Logseq?** No—it operates directly on plain Markdown directories or JSON graph snapshots.
+- **Does it require Rust?** No—pure Python provides identical parity when `rust/` is not built.
+- **Why combine Ebbinghaus and Hebbian?** Ebbinghaus captures node-level forgetting over time while Hebbian reinforcement captures edge-level co-use strength.
+
+## Sign-Off Criteria
+
+- Confirm `myelingc scan-vault`, `mark-sweep`, `ebbinghaus`, and `gc-report` execute cleanly.
+- Confirm zero third-party runtime dependencies in `pyproject.toml`.
+- Confirm `rust/` enforces `#![forbid(unsafe_code)]`.
+- Confirm all cited URLs remain accurate each release cycle.
+- Re-run `pytest -q --repos myelingc` after any doc edit.
+- Confirm zero personal notes or private paths appear in test fixtures.
+
+## Additional Adoption Notes
+
+- Start with 3–5 clear root goal notes (e.g., `index`, `projects`, `principles`) to avoid false-positive orphans.
+- Schedule weekly `myelingc gc-report` runs inside local agent maintenance routines.
+- Pair `myelingc` with a read-only SQLite FTS5 index for fast lexical search across surviving notes.
+- Track orphan-note ratio over time as a concrete vault health metric.
+- Re-verify Rust/Python parity tests whenever tuning decay constants.
+- Keep `pkm_*` MCP tools strictly local on `stdio` transport.
+- Document any custom vault frontmatter conventions cleanly in your project README.
+- Never bypass cycle checks during graph traversal.
+- Verify Python `3.11+` compatibility before each minor release.
+- Maintain strict local-first, zero-egress execution posture.
+
+## Review & Benchmarking Checklist
+
+- Re-run `python examples/quickstart.py` before tagging new releases.
+- Benchmark `mark_and_sweep_notes()` on 1,000+ node synthetic vaults in Python vs Rust.
+- Verify cycle safety (`A <-> B`) terminates in `O(V + E)` time without recursion overflow.
+- Validate `score_ebbinghaus_decay()` ordering across varied review intervals.
+- Confirm `update_myelin_weights()` remains bounded under repeated co-accesses.
+- Confirm `check_active_recall_gate()` rejects unreviewed passive highlights cleanly.
+- Keep all cited URLs (`fountaincity.tech`, `contextstudios.ai`, `hindsight.ai`, `coworker.ai`) current.
+- Re-run `pytest -q --repos myelingc` after doc updates.
+- Verify all 8 `pkm_*` MCP tools match `MCP 2026-07-28` schemas.
+- Confirm zero personal vault notes appear in committed fixtures.
+- Track Python `3.11+` compatibility on every minor release.
+- Maintain strict local-first, zero-egress execution posture.
